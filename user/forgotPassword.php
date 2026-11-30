@@ -16,7 +16,7 @@ if (isset($_SESSION['username'])) {
 
         if (isset($_POST['next'])) {
             $Username = mysqli_real_escape_string($conn, $_POST['Username']);
-            $AccountNo = $_POST['AccountNo'];
+            $AccountNo = mysqli_real_escape_string($conn, $_POST['AccountNo']);
             $Account_err = $Username_err = false;
 
             if (empty(trim($_POST['AccountNo'])) && empty(trim($_POST['Username']))) {
